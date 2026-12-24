@@ -1,20 +1,53 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { motion } from "framer-motion";
 import { useLang } from "@/contexts/LanguageContext";
 
+type NavItemProps = { href: string; className: string; active?: boolean; onClick?: () => void; children: ReactNode };
+
+// En la portada los enlaces bajan a su sección; desde otra página vuelven a la portada sin perder el idioma
+function NavItem({ href, className, active, onClick, children }: NavItemProps) {
+  const onHome = usePathname() === "/";
+  if (href.startsWith("#") && onHome) {
+    return (
+      <a href={href} onClick={onClick} className={className}>
+        {children}
+      </a>
+    );
+  }
+  const to = href === "#" ? "/" : href.startsWith("#") ? `/${href}` : href;
+  return (
+    <Link href={to} onClick={onClick} className={className} aria-current={active ? "page" : undefined}>
+      {children}
+    </Link>
+  );
+}
+
+// La entrada animada solo sale al cargar la web, no al cambiar de página
+let entered = false;
+
 export function Header() {
   const { lang, setLang, t } = useLang();
+  const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
 
   const navLinks = [
     { href: "#servicios", label: t.nav.services },
     { href: "#proyectos", label: t.nav.projects },
+    { href: "/lab/", label: t.nav.lab },
     { href: "#sobre-mi", label: t.nav.about },
     { href: "#contacto", label: t.nav.contact },
   ];
+
+  const isActive = (href: string) => href.startsWith("/") && pathname.startsWith("/lab");
+
+  useEffect(() => {
+    entered = true;
+  }, []);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -24,7 +57,7 @@ export function Header() {
 
   return (
     <motion.header
-      initial={{ y: -20, opacity: 0 }}
+      initial={entered ? false : { y: -20, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.5 }}
       className="fixed top-0 left-0 right-0 z-50 transition-all duration-300"
@@ -35,24 +68,25 @@ export function Header() {
       }}
     >
       <div className="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
-        <a
+        <NavItem
           href="#"
           className="flex items-center gap-2.5 font-bold text-lg tracking-tight text-white hover:text-[#f97316] transition-colors"
         >
           <img src="/nozutech-logo.svg" alt="" width={26} height={26} className="size-[26px]" />
           NozuTech
-        </a>
+        </NavItem>
 
         {/* Desktop nav */}
-        <nav className="hidden md:flex items-center gap-8">
+        <nav className="hidden md:flex items-center gap-5 lg:gap-8">
           {navLinks.map((link) => (
-            <a
+            <NavItem
               key={link.href}
               href={link.href}
-              className="text-sm text-[#a09890] hover:text-white transition-colors"
+              active={isActive(link.href)}
+              className={`text-sm hover:text-white transition-colors ${isActive(link.href) ? "text-white" : "text-[#a09890]"}`}
             >
               {link.label}
-            </a>
+            </NavItem>
           ))}
         </nav>
 
@@ -81,14 +115,14 @@ export function Header() {
             </button>
           </div>
 
-          <a
+          <NavItem
             href="#contacto"
             className="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium
               bg-[#f97316] text-white hover:bg-[#ea6c0a] transition-all duration-200
               shadow-[0_4px_14px_rgba(249,115,22,0.3)]"
           >
             {t.nav.cta}
-          </a>
+          </NavItem>
         </div>
 
         {/* Mobile: lang toggle + hamburger */}
@@ -145,23 +179,24 @@ export function Header() {
           className="md:hidden bg-[#161616] border-t border-white/[0.06] px-6 py-4 flex flex-col gap-4"
         >
           {navLinks.map((link) => (
-            <a
+            <NavItem
               key={link.href}
               href={link.href}
+              active={isActive(link.href)}
               onClick={() => setMenuOpen(false)}
-              className="text-sm text-[#a09890] hover:text-white transition-colors py-1"
+              className={`text-sm hover:text-white transition-colors py-1 ${isActive(link.href) ? "text-white" : "text-[#a09890]"}`}
             >
               {link.label}
-            </a>
+            </NavItem>
           ))}
-          <a
+          <NavItem
             href="#contacto"
             onClick={() => setMenuOpen(false)}
             className="inline-flex justify-center items-center px-4 py-2.5 rounded-lg text-sm font-medium
               bg-[#f97316] text-white hover:bg-[#ea6c0a] transition-colors mt-1"
           >
             {t.nav.cta}
-          </a>
+          </NavItem>
         </motion.div>
       )}
     </motion.header>

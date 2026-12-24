@@ -5,6 +5,7 @@ export const translations = {
     nav: {
       services: "Servicios",
       projects: "Proyectos",
+      lab: "Lab",
       about: "Sobre mí",
       contact: "Contacto",
       cta: "Hablemos",
@@ -146,6 +147,27 @@ export const translations = {
         },
       ],
     },
+    lab: {
+      title: "Lab",
+      intro: "Herramientas que hago para mí y dejo abiertas. No son para vender a un negocio, son para quien programa.",
+      code: "Código",
+      business: "¿Buscas algo para tu negocio? Eso está en",
+      businessLink: "Proyectos",
+      items: [
+        {
+          title: "Static Terminal",
+          tagline: "Terminal para macOS con las pestañas en una lista lateral.",
+          text: [
+            "Con Claude Code en una pestaña, Codex en otra y tres proyectos abiertos, la fila de arriba se queda sin sitio y los nombres dejan de leerse.",
+            "Aquí las pestañas van en una lista a la izquierda, con el logo del agente que está corriendo en cada una. Puedes ponerles nombre, color y etiquetas, y se guardan al cerrar.",
+          ],
+          download: "Descargar para macOS",
+          note: "Solo Apple Silicon. Aún no está firmada con Apple, así que la primera vez hay que darle permiso a mano:",
+          noteLink: "cómo se hace",
+          imageAlt: "Static Terminal con las pestañas en una barra lateral, cada una con su logo, color y etiquetas",
+        },
+      ],
+    },
     process: {
       label: "Cómo trabajo",
       title: "Sin complicaciones",
@@ -243,6 +265,7 @@ export const translations = {
     nav: {
       services: "Services",
       projects: "Projects",
+      lab: "Lab",
       about: "About",
       contact: "Contact",
       cta: "Let's talk",
@@ -381,6 +404,27 @@ export const translations = {
           status: "Live",
           detail:
             "Supabase RLS ensures no client can see another's data even if they manipulate the URL — security lives at the database, not the middleware.",
+        },
+      ],
+    },
+    lab: {
+      title: "Lab",
+      intro: "Tools I build for myself and leave open. They're not meant to be sold to a business, they're for people who code.",
+      code: "Code",
+      business: "Looking for something for your business? That's in",
+      businessLink: "Projects",
+      items: [
+        {
+          title: "Static Terminal",
+          tagline: "A macOS terminal with its tabs in a side list.",
+          text: [
+            "With Claude Code in one tab, Codex in another and three projects open, the row at the top runs out of room and you can't read the names anymore.",
+            "Here the tabs go in a list on the left, with the logo of the agent running in each one. You can give them a name, a color and labels, and those are saved when you close.",
+          ],
+          download: "Download for macOS",
+          note: "Apple Silicon only. It isn't signed with Apple yet, so you have to allow it by hand the first time:",
+          noteLink: "here's how",
+          imageAlt: "Static Terminal with its tabs in a sidebar, each with its logo, color and labels",
         },
       ],
     },
