@@ -12,16 +12,16 @@ export const translations = {
     },
     hero: {
       badge: "Disponible para proyectos",
-      title: "Tu negocio, funcionando de verdad",
+      title: "Menos trabajo a mano en tu negocio",
       subtitle:
-        "Sistemas, automatizaciones e integraciones para negocios que quieren dejar de hacer las cosas a mano — sin tecnicismos.",
+        "Automatizo reservas, pedidos y avisos, y los conecto con la web y las herramientas que ya usas.",
       cta: "Cuéntame tu proyecto",
       ctaSecondary: "Ver proyectos",
       chat: [
-        { role: "client", text: "Necesito automatizar el proceso de pedidos de mi tienda" },
-        { role: "jonathan", text: "¿Tienes ya algo montado o empezamos desde cero?" },
-        { role: "client", text: "Tengo una web en Shopify, pero todo lo demás es manual" },
-        { role: "jonathan", text: "Entendido. Puedo conectarlo con tu stock y automatizar notificaciones y emails. Cuéntame más sobre el volumen." },
+        { role: "client", text: "Los pedidos me llegan por correo y los paso al stock a mano." },
+        { role: "jonathan", text: "Puedo conectar la tienda con el stock y mandar el correo solo cuando el pedido cambia." },
+        { role: "client", text: "¿Y si se cancela?" },
+        { role: "jonathan", text: "El stock se repone y el cliente recibe el correo. Lo probamos con un pedido de prueba." },
       ],
     },
     services: {
@@ -29,25 +29,25 @@ export const translations = {
       title: "Lo que construyo",
       items: [
         {
-          title: "Automatizaciones e Integraciones",
-          subtitle: "Workflows que trabajan mientras duermes",
+          title: "Automatizaciones e integraciones",
+          subtitle: "Conecto las herramientas que ya usas",
           description:
-            "Automatizo los procesos que ahora dependen de que alguien haga algo a mano. Reservas, emails, notificaciones, reportes, sincronización de datos entre plataformas.",
-          detail: "Trabajo con lo que ya tienes — no hace falta cambiar de plataforma ni contratar nuevas herramientas.",
+            "Nadie tiene que copiar a mano la reserva, el pedido o el informe. El aviso sale por correo, por Telegram o por la herramienta que ya tengas.",
+          detail: "Trabajo sobre la plataforma que ya tienes.",
         },
         {
           title: "Sistemas a medida",
-          subtitle: "Software que encaja en tu negocio",
+          subtitle: "Agenda, clientes y paneles propios",
           description:
-            "Construyo sistemas completos adaptados a cómo funciona tu negocio: agendamiento online, gestión de clientes, paneles internos, APIs propias. Sin depender de herramientas genéricas que no encajan.",
-          detail: "Backend sólido, lógica de negocio real — no plantillas ni soluciones prefabricadas que luego no escalan.",
+            "Cuando ninguna herramienta encaja, escribo la tuya. Puede ser la agenda online, la ficha de clientes, un panel interno o una API.",
+          detail: "Lleva su base de datos y las reglas de este negocio.",
         },
         {
-          title: "Webs funcionales",
-          subtitle: "Presencia digital que hace algo",
+          title: "Webs",
+          subtitle: "El formulario entra en tu sistema",
           description:
-            "Webs que no son solo tarjetas de visita: formularios conectados a tus sistemas, SEO técnico desde el arranque, integraciones con lo que ya usas. Sin prometer diseño de agencia.",
-          detail: "Lo que entrego funciona en producción desde el primer día — no versiones a medias ni plantillas sin adaptar.",
+            "La web presenta el negocio, recoge el formulario y lo pasa a lo que ya usas. El SEO técnico sale en el primer despliegue.",
+          detail: "La entrego publicada. El diseño es claro y se puede usar.",
         },
       ],
     },
@@ -55,15 +55,16 @@ export const translations = {
       label: "Sobre mí",
       title: "Jonathan Neto",
       paragraphs: [
-        "Freelance independiente. Construyo sistemas, automatizaciones e integraciones para negocios que quieren dejar de hacer las cosas a mano.",
-        "No me interesa entregar algo que queda sin usar. Me interesa que funcione en producción y solucione un problema concreto — ya sea una web, un bot de WhatsApp o un flujo automático de reservas.",
-        "Si tienes claro lo que necesitas, arrancamos. Si no está claro, lo aclaramos juntos. Y si no puedo hacerlo, te lo digo — sin cobrarte por intentarlo.",
+        "Estoy terminando el grado superior de Desarrollo de Aplicaciones Multiplataforma y trabajo por mi cuenta.",
+        "Construyo automatizaciones, sistemas y webs. Lo entrego publicado, y hace la tarea que me contaste.",
+        "Si el proyecto está claro, empiezo. Si no lo está, lo dejamos cerrado en la primera conversación.",
+        "Si no puedo hacerlo, te lo digo antes de cobrar.",
       ],
       location: "España",
       stack: [
         { label: "Lenguajes", value: "Python · JavaScript · TypeScript · SQL" },
         { label: "Web", value: "Next.js · Astro · React · FastAPI" },
-        { label: "Automatización", value: "n8n · Webhooks · Cron jobs" },
+        { label: "Automatización", value: "n8n · Webhooks · Cron" },
         { label: "Infra", value: "Docker · Railway · Cloudflare · Fly.io" },
         { label: "Herramientas", value: "Git · PostgreSQL · Supabase · SQLite" },
       ],
@@ -77,13 +78,13 @@ export const translations = {
       items: [
         {
           title: "Absoluto Reformas",
-          subtitle: "Rebrand y web corporativa desde cero",
+          subtitle: "Imagen nueva y web corporativa",
           kind: "Web",
           description:
-            "Rediseño completo de plantilla genérica a web a medida. Formulario de presupuesto con traspaso automático de contexto entre páginas, galería de antes/después e identidad visual renovada.",
+            "Sustituí una plantilla genérica por una web a medida. El formulario de presupuesto lleva el contexto de una página a la siguiente. Tiene galería de antes y después, y la imagen del negocio es nueva.",
           status: "En producción",
           detail:
-            "SEO técnico completo: datos estructurados (Schema.org), sitemap indexado y metadatos por página. De cero presencia en buscadores a indexación activa en Google Search Console.",
+            "Lleva datos estructurados con Schema.org, sitemap y metadatos en cada página. Google Search Console la tiene indexada.",
         },
         {
           title: "Convenios al día",
@@ -93,63 +94,63 @@ export const translations = {
             "Cada mañana revisa el BOE y el BOCM y avisa por Telegram cuando sale algo de los convenios que sigues: tablas salariales, revisiones, prórrogas o un convenio nuevo. Si no sale nada, no escribe.",
           status: "En producción",
           detail:
-            "Funciona con datos abiertos: la API del BOE y el RSS del BOCM. Saca el tipo de publicación del título y está probado con dos años de BOE. Sin claves de pago y con licencia MIT.",
+            "Funciona con datos abiertos: la API del BOE y el RSS del BOCM. Saca el tipo de publicación del título y está probado con dos años de BOE. No usa claves de pago. Licencia MIT.",
         },
         {
           title: "The Usual",
-          subtitle: "Tarjetas de sellos digitales self-hosted",
+          subtitle: "Tarjetas de sellos digitales en tu servidor",
           kind: "Sistema",
           description:
-            "El cliente se da de alta con un QR, el personal escanea su tarjeta y el sello aparece en su móvil al momento. Sin app, sin cuota mensual y sin terceros con los datos de tus clientes.",
+            "El cliente se da de alta con un QR, el personal escanea su tarjeta y el sello aparece en su móvil al momento. No hay app que instalar. No hay cuota mensual. Los datos de los clientes se quedan en tu servidor.",
           status: "Código abierto",
           detail:
-            "Pensado para quien no es de ordenadores: el panel es un buscador y un botón grande. Pase opcional en Google Wallet, se instala con Docker y tiene licencia AGPL-3.0.",
+            "Pensado para quien no es de ordenadores: el panel es un buscador y un botón grande. El pase de Google Wallet es opcional, se instala con Docker y tiene licencia AGPL-3.0.",
         },
         {
           title: "Loyalty Wallet",
-          subtitle: "Tarjeta de fidelidad en Apple & Google Wallet",
+          subtitle: "Tarjeta de fidelidad en Apple Wallet y Google Wallet",
           kind: "Sistema",
           description:
-            "Sistema completo de tarjeta de fidelidad digital para negocios. Los clientes añaden la tarjeta a Apple o Google Wallet y reciben sellos automáticamente — sin instalar ninguna app.",
+            "El cliente añade la tarjeta a Apple Wallet o a Google Wallet y el sello entra en el móvil. No instala una app.",
           status: "Completado",
           detail:
-            "Push nativo via APNs (HTTP/2) en iOS y Google Wallet API en Android. Panel admin instalable como PWA con gestión de clientes, sellos, caducidad VIP y recordatorios por email.",
+            "En iOS el aviso sale por APNs sobre HTTP/2. En Android sale por la API de Google Wallet. El panel de administración se instala como PWA y lleva clientes, sellos, caducidad VIP y recordatorios por correo.",
         },
         {
           title: "ThreadBot",
-          subtitle: "Asistente IA para e-commerce",
+          subtitle: "Asistente para una tienda de ropa",
           kind: "IA",
           description:
-            "Chatbot conversacional completo para tienda de ropa. Catálogo interactivo, gestión de pedidos, control de stock y automatizaciones de email con n8n. Panel admin con estadísticas en tiempo real.",
+            "Chatbot para una tienda de ropa. Enseña el catálogo, anota el pedido y consulta el stock. Si el pedido cambia, n8n manda el correo.",
           status: "Completado",
           detail:
-            "El bot conoce el catálogo en tiempo real, gestiona el estado de cada pedido y dispara emails automáticos via n8n cuando hay cambios.",
+            "El bot lee el catálogo actual y el estado de cada pedido.",
         },
         {
           title: "Portfolio Artista Digital",
-          subtitle: "Portfolio para ilustrador de personajes",
+          subtitle: "Web para un ilustrador de personajes",
           kind: "Web",
           description:
-            "Portfolio para artista de ilustración digital. Galería masonry con filtro de contenido, lightbox en desktop, toggle de preferencia y deploy en Vercel.",
+            "El visitante filtra las piezas y puede ocultar las que no quiere ver. En el escritorio, la imagen se abre en grande.",
           status: "Completado",
           detail:
-            "Diseño dark surrealista con paleta OKLCH, fuentes display/mono, headers de seguridad y arquitectura estática con Astro.",
+            "Sitio estático con Astro, publicado en Vercel. Fondo oscuro.",
         },
         {
           title: "Client Portal",
-          subtitle: "Panel de onboarding para clientes freelance",
+          subtitle: "Alta de clientes nuevos",
           kind: "Sistema",
           description:
-            "Sistema de onboarding para nuevos clientes freelance. Cada cliente accede solo a su espacio — aislamiento real de datos con RLS a nivel de base de datos, no solo filtros en el frontend.",
+            "Cada cliente sigue su alta en un espacio propio y solo ve sus datos.",
           status: "En producción",
           detail:
-            "El RLS de Supabase garantiza que ningún cliente puede ver datos de otro aunque manipule la URL — la seguridad está en la base de datos, no en el middleware.",
+            "Supabase limita las filas con Row Level Security. Cambiar la URL no enseña los datos de otro cliente.",
         },
       ],
     },
     lab: {
       title: "Lab",
-      intro: "Herramientas que hago para mí y dejo abiertas. No son para vender a un negocio, son para quien programa.",
+      intro: "Herramientas que hago para mí y dejo abiertas. Las usa quien programa.",
       code: "Código",
       business: "¿Buscas algo para tu negocio? Eso está en",
       businessLink: "Proyectos",
@@ -170,79 +171,79 @@ export const translations = {
     },
     process: {
       label: "Cómo trabajo",
-      title: "Sin complicaciones",
+      title: "Cómo es un proyecto",
       steps: [
         {
           num: "01",
-          title: "Me cuentas qué necesitas",
-          body: "Un mensaje o una llamada corta. No hace falta que tengas todo definido — con que me cuentes el problema y qué quieres conseguir, puedo decirte si puedo ayudarte y cómo.",
+          title: "Me cuentas el problema",
+          body: "Un mensaje o una llamada corta basta. Con el problema y el resultado que buscas te digo si lo puedo hacer y cómo.",
         },
         {
           num: "02",
-          title: "Analizo y te mando una propuesta",
-          body: "Necesito entender bien qué hay que construir antes de darte un precio. Cuando tengo el alcance claro, te mando una propuesta detallada — sin estimaciones a la ligera ni números inventados en el momento.",
+          title: "Te mando el alcance y el precio",
+          body: "Primero miro qué hay que construir. Después te mando la propuesta con el precio. La cifra sale del alcance.",
         },
         {
           num: "03",
-          title: "Lo construyo, tú lo sigues",
-          body: "Tienes acceso a tu portal de cliente con el roadmap actualizado. Sabes en qué fase estamos y cuándo llega lo siguiente — sin tener que preguntarme.",
+          title: "Lo construyo y lo ves en el portal",
+          body: "Entras en tu portal de cliente y ves la fase actual y lo que viene después.",
         },
         {
           num: "04",
-          title: "Lo entrego funcionando",
-          body: "Desplegado, probado, tuyo. Te paso los accesos y te explico lo que necesitas para el día a día.",
+          title: "Te lo entrego publicado",
+          body: "Queda desplegado y probado. Te paso los accesos y te explico el uso de cada día.",
         },
       ],
     },
     payment: {
       label: "Condiciones de pago",
-      title: "Sin letras pequeñas",
+      title: "Tres pagos",
       items: [
         {
           icon: "33%",
           title: "Primer pago al arrancar",
-          body: "Cuando confirmamos el alcance, pagas el primer tercio para reservar tu slot. A partir de ahí, empezamos a trabajar.",
+          body: "Cuando cerramos el alcance, pagas el primer tercio y reservo la fecha de inicio. Empiezo cuando entra ese pago.",
         },
         {
           icon: "33%",
           title: "Segundo pago a mitad",
-          body: "Con una entrega parcial funcional — algo real que puedes ver y probar — llega el segundo pago.",
+          body: "A mitad entrego una parte que puedes abrir y probar. Ahí se paga el segundo tercio.",
         },
         {
           icon: "34%",
           title: "Pago final al entregar",
-          body: "El último pago cuando el proyecto está desplegado, probado y funcionando. No antes.",
+          body: "El último pago llega cuando el proyecto está publicado y probado.",
         },
         {
           icon: "↔",
-          title: "El precio es el precio",
-          body: "Lo que acordamos al principio es lo que pagas. Si cancelas, los hitos ya cobrados no se devuelven — pero no debes los que quedan por llegar.",
+          title: "El precio acordado",
+          body: "Pagas la cifra del principio. Si cancelas, los hitos ya cobrados se quedan cobrados. Los que no han llegado no se deben.",
         },
       ],
     },
     faq: {
-      label: "FAQ",
+      label: "Preguntas",
       title: "Preguntas frecuentes",
       items: [
         {
-          q: "¿Qué tipo de proyectos aceptas?",
-          a: "Sistemas a medida, automatizaciones, integraciones y webs funcionales. Si tienes un problema técnico concreto y necesitas a alguien que lo construya, probablemente puedo ayudarte. Si no estoy seguro, te lo digo directamente.",
+          q: "¿Qué proyectos aceptas?",
+          a: "Sistemas a medida, automatizaciones, integraciones y webs. Si el proyecto queda fuera de eso, te lo digo en la primera respuesta.",
         },
         {
-          q: "¿Necesito tener claro qué quiero antes de contactarte?",
-          a: "No hace falta que tengas todo definido. Con que me cuentes el problema es suficiente para que yo te diga si puedo ayudarte y cómo. Lo que sí ayuda es tener claro qué quieres conseguir — no necesariamente cómo.",
+          q: "¿Tengo que llegar con el proyecto definido?",
+          a: "No. Con el problema me basta para decirte si lo hago y cómo. Ayuda saber qué resultado buscas.",
         },
         {
           q: "¿Cuánto tarda un proyecto?",
-          a: "Depende de la complejidad. Algo sencillo puede estar en días; un sistema con varias integraciones y lógica de negocio tarda más. Te doy un tiempo realista cuando me cuentes qué necesitas — no tengo tarifas ni plazos fijos.",
+          a: "Un proyecto pequeño puede estar en unos días. Uno con varias integraciones tarda más. El plazo va escrito en la propuesta, cuando ya sé el alcance.",
         },
         {
-          q: "¿Haces mantenimiento después de entregar?",
-          a: "Si lo necesitas, sí. No desaparezco al entregar — si algo falla o quieres añadir algo después, lo hablamos. No tengo tarifas de soporte predefinidas: cada caso es diferente.",
+          q: "¿Hay mantenimiento después de entregar?",
+          a: "Si hace falta, sí. Un fallo o una pieza nueva se habla aparte. No vendo un plan de soporte con precio fijo.",
         },
         {
           q: "¿Cómo funciona el pago?",
-          a: "Trabajamos con 3 hitos: 33% al arrancar, 33% a mitad del proyecto con una entrega parcial funcional, y 34% al entregar. Para proyectos muy pequeños y acotados se puede ajustar, pero esta estructura es la habitual.",
+          a: "Son tres pagos: 33% al empezar, 33% cuando hay una parte que puedes probar y 34% al publicar. En un proyecto muy pequeño y cerrado se puede cambiar.",
         },
       ],
     },
@@ -250,11 +251,11 @@ export const translations = {
       label: "Contacto",
       title: "¿Tienes un proyecto?",
       subtitle:
-        "Cuéntame qué necesitas. Si puedo ayudarte, lo hago encantado. Si no, te lo digo directamente — sin rodeos.",
+        "Cuéntame qué necesitas. Si lo puedo hacer, te digo cómo seguimos. Si no puedo, te lo digo en esa respuesta.",
       whatsapp: "Hola%20Jonathan%2C%20me%20interesa%20hablar%20sobre%20un%20proyecto",
       emailSubject: "Proyecto%20freelance",
-      github: "Ver GitHub ↗",
-      footer: "📍 España · Respondo en menos de 24h",
+      github: "Ver GitHub",
+      footer: "España. Respondo en menos de 24 horas.",
     },
     footer: {
       rights: "Todos los derechos reservados",
@@ -272,16 +273,16 @@ export const translations = {
     },
     hero: {
       badge: "Available for projects",
-      title: "Your business, actually working",
+      title: "Less manual work in your business",
       subtitle:
-        "Systems, automations and integrations for businesses that want to stop doing things manually — no jargon.",
+        "I automate bookings, orders and alerts, and I connect them to the site and the tools you already use.",
       cta: "Tell me about your project",
       ctaSecondary: "View projects",
       chat: [
-        { role: "client", text: "I need to automate my store's order process" },
-        { role: "jonathan", text: "Do you have something set up already, or are we starting from scratch?" },
-        { role: "client", text: "I have a Shopify store, but everything else is manual" },
-        { role: "jonathan", text: "Got it. I can connect it to your inventory and automate notifications and emails. Tell me more about your volume." },
+        { role: "client", text: "Orders land in my inbox and I copy them into stock by hand." },
+        { role: "jonathan", text: "I can connect the store to stock and send the email only when the order changes." },
+        { role: "client", text: "What if it gets cancelled?" },
+        { role: "jonathan", text: "Stock goes back and the customer gets the email. We check it with a test order." },
       ],
     },
     services: {
@@ -289,25 +290,25 @@ export const translations = {
       title: "What I build",
       items: [
         {
-          title: "Automations & Integrations",
-          subtitle: "Workflows that work while you sleep",
+          title: "Automations and integrations",
+          subtitle: "I connect the tools you already use",
           description:
-            "I automate the processes that currently depend on someone doing things manually. Bookings, emails, notifications, reports, data sync between platforms.",
-          detail: "I work with what you already have — no need to switch platforms or buy new tools.",
+            "Nobody has to copy the booking, the order or the report by hand. The alert goes out by email, by Telegram, or by the tool you already have.",
+          detail: "I work on the platform you already have.",
         },
         {
-          title: "Custom Systems",
-          subtitle: "Software that fits your business",
+          title: "Custom systems",
+          subtitle: "Scheduling, clients and your own panels",
           description:
-            "I build complete systems adapted to how your business works: online scheduling, client management, internal dashboards, custom APIs. No dependency on generic tools that don't quite fit.",
-          detail: "Solid backend, real business logic — no templates or pre-built solutions that break at scale.",
+            "When no existing tool fits, I write one. That can be online scheduling, client records, an internal panel or an API.",
+          detail: "It has its own database and this business's rules.",
         },
         {
-          title: "Functional Websites",
-          subtitle: "A digital presence that does something",
+          title: "Websites",
+          subtitle: "The form lands in your system",
           description:
-            "Websites that aren't just business cards: forms connected to your systems, technical SEO from day one, integrations with what you already use. No promises of agency-level design.",
-          detail: "What I deliver works in production from day one — no half-finished versions or unadapted templates.",
+            "The site presents the business, takes the form and passes it to the tools you already use. Technical SEO ships in the first deploy.",
+          detail: "I deliver it live. The layout is clear and people can use it.",
         },
       ],
     },
@@ -315,15 +316,16 @@ export const translations = {
       label: "About",
       title: "Jonathan Neto",
       paragraphs: [
-        "Freelance developer finishing a Higher Degree in Multiplatform Application Development. I build systems, automations and integrations for businesses that want to stop doing things manually.",
-        "I'm not interested in delivering something that goes unused. I care about things working in production and solving a concrete problem — whether that's a website, a WhatsApp bot or an automated booking flow.",
-        "If you know what you need, we start. If it's not clear yet, we figure it out together. And if I can't do it, I'll tell you — without charging you for trying.",
+        "I'm finishing a higher degree in multiplatform application development, and I work on my own.",
+        "I build automations, systems and websites. I deliver it live, and it does the task you described.",
+        "If the project is clear, I start. If it isn't, we settle it in the first conversation.",
+        "If I can't do it, I say so before I charge.",
       ],
       location: "Spain",
       stack: [
         { label: "Languages", value: "Python · JavaScript · TypeScript · SQL" },
         { label: "Web", value: "Next.js · Astro · React · FastAPI" },
-        { label: "Automation", value: "n8n · Webhooks · Cron jobs" },
+        { label: "Automation", value: "n8n · Webhooks · Cron" },
         { label: "Infra", value: "Docker · Railway · Cloudflare · Fly.io" },
         { label: "Tools", value: "Git · PostgreSQL · Supabase · SQLite" },
       ],
@@ -337,13 +339,13 @@ export const translations = {
       items: [
         {
           title: "Absoluto Reformas",
-          subtitle: "Rebrand and corporate website from scratch",
+          subtitle: "New identity and corporate website",
           kind: "Website",
           description:
-            "Full redesign from generic template to a custom, conversion-focused site. Budget form with automatic context passing between pages, before/after gallery of real works and renewed visual identity.",
+            "I replaced a generic template with a custom site. The quote form carries context from one page to the next. It has a before-and-after gallery, and the visual identity is new.",
           status: "Live",
           detail:
-            "Full technical SEO: structured data (Schema.org), indexed sitemap and per-page metadata. From zero search presence to active indexing in Google Search Console within days.",
+            "It has Schema.org structured data, a sitemap and metadata on each page. Google Search Console has it indexed.",
         },
         {
           title: "Convenios al día",
@@ -353,63 +355,63 @@ export const translations = {
             "Every morning it checks the BOE and the BOCM and sends a Telegram alert when something about the collective agreements you follow is published: pay tables, revisions, extensions or a new agreement. If nothing comes out, it stays quiet.",
           status: "Live",
           detail:
-            "It runs on open data: the BOE API and the BOCM RSS feed. It reads the type of publication from the title and is tested against two years of BOE. No paid keys and an MIT license.",
+            "It runs on open data: the BOE API and the BOCM RSS feed. It reads the type of publication from the title and is tested against two years of BOE. It uses no paid keys. MIT license.",
         },
         {
           title: "The Usual",
-          subtitle: "Self-hosted digital stamp cards",
+          subtitle: "Digital stamp cards on your own server",
           kind: "System",
           description:
-            "Customers sign up with a QR code, staff scan their card and add a stamp, and the stamp appears on the customer's phone at once. No app to install, no monthly fee and no third party holding your customers' data.",
+            "Customers sign up with a QR code, staff scan their card and the stamp appears on the customer's phone at once. There is no app to install. There is no monthly fee. Customer data stays on your server.",
           status: "Open source",
           detail:
-            "Built for people who aren't computer people: the staff panel is a search box and one big button. Optional Google Wallet pass, Docker install and AGPL-3.0 license.",
+            "Built for people who aren't computer people: the staff panel is a search box and one big button. The Google Wallet pass is optional, it installs with Docker and the license is AGPL-3.0.",
         },
         {
           title: "Loyalty Wallet",
-          subtitle: "Loyalty card for Apple & Google Wallet",
+          subtitle: "Loyalty card for Apple Wallet and Google Wallet",
           kind: "System",
           description:
-            "Complete digital loyalty card system for businesses. Clients add the card to Apple or Google Wallet and receive stamps automatically — no app required.",
+            "The client adds the card to Apple Wallet or Google Wallet and the stamp shows up on the phone. They don't install an app.",
           status: "Completed",
           detail:
-            "Native push via APNs (HTTP/2) on iOS and Google Wallet API on Android. Admin panel installable as PWA with client management, stamps, VIP expiry and email reminders.",
+            "On iOS the alert goes out through APNs over HTTP/2. On Android it goes through the Google Wallet API. The admin panel installs as a PWA and handles clients, stamps, VIP expiry and email reminders.",
         },
         {
           title: "ThreadBot",
-          subtitle: "AI assistant for e-commerce",
+          subtitle: "Assistant for a clothing store",
           kind: "AI",
           description:
-            "Full conversational chatbot for a clothing store. Interactive catalog, order management, stock control and email automations with n8n. Admin panel with real-time stats.",
+            "A chatbot for a clothing store. It shows the catalog, records the order and checks stock. When an order changes, n8n sends the email.",
           status: "Completed",
           detail:
-            "The bot knows the catalog in real time, tracks every order's status and fires automated emails via n8n whenever something changes.",
+            "The bot reads the current catalog and the status of each order.",
         },
         {
           title: "Digital Artist Portfolio",
-          subtitle: "Portfolio for character illustrator",
+          subtitle: "Site for a character illustrator",
           kind: "Website",
           description:
-            "Portfolio for a digital illustration artist. Masonry gallery with content filter, desktop lightbox, preference toggle and Vercel deploy.",
+            "Visitors filter the pieces and can hide the ones they don't want to see. On desktop, the image opens large.",
           status: "Completed",
           detail:
-            "Dark surrealist design with OKLCH palette, display/mono fonts, security headers and static architecture with Astro.",
+            "A static Astro site, published on Vercel. Dark background.",
         },
         {
           title: "Client Portal",
-          subtitle: "Onboarding panel for freelance clients",
+          subtitle: "Onboarding for new clients",
           kind: "System",
           description:
-            "Internal onboarding system for new freelance clients. Each client only accesses their own space — real data isolation with Row Level Security at the database level, not just frontend filters.",
+            "Each client goes through onboarding in their own space and only sees their own data.",
           status: "Live",
           detail:
-            "Supabase RLS ensures no client can see another's data even if they manipulate the URL — security lives at the database, not the middleware.",
+            "Supabase restricts rows with Row Level Security. Changing the URL does not show another client's data.",
         },
       ],
     },
     lab: {
       title: "Lab",
-      intro: "Tools I build for myself and leave open. They're not meant to be sold to a business, they're for people who code.",
+      intro: "Tools I build for myself and leave open. They're for people who code.",
       code: "Code",
       business: "Looking for something for your business? That's in",
       businessLink: "Projects",
@@ -430,53 +432,53 @@ export const translations = {
     },
     process: {
       label: "How I work",
-      title: "No complications",
+      title: "How a project goes",
       steps: [
         {
           num: "01",
-          title: "You tell me what you need",
-          body: "A message or a short call. You don't need to have everything figured out — tell me the problem and what you want to achieve, and I'll tell you if I can help and how.",
+          title: "You tell me the problem",
+          body: "A message or a short call is enough. From the problem and the result you want, I tell you whether I can do it and how.",
         },
         {
           num: "02",
-          title: "I analyse and send you a proposal",
-          body: "I need to understand what needs to be built before I give you a price. Once the scope is clear, I send you a detailed proposal — no off-the-cuff estimates or numbers pulled out of thin air.",
+          title: "I send the scope and the price",
+          body: "First I look at what has to be built. Then I send the proposal with the price. The figure comes from the scope.",
         },
         {
           num: "03",
-          title: "I build it, you follow along",
-          body: "You get access to your own client portal with a live project roadmap. You know what phase we're in and when the next thing lands — without having to ask me.",
+          title: "I build it, and you follow it in the portal",
+          body: "You open your client portal and see the current phase and what comes next.",
         },
         {
           num: "04",
-          title: "I deliver it working",
-          body: "Deployed, tested, yours. I hand over access and explain what you need for day-to-day use.",
+          title: "I hand it over live",
+          body: "It is deployed and tested. I give you access and explain day-to-day use.",
         },
       ],
     },
     payment: {
       label: "Payment terms",
-      title: "No fine print",
+      title: "Three payments",
       items: [
         {
           icon: "33%",
-          title: "First payment to kick off",
-          body: "When we confirm the scope, you pay the first third to reserve your slot. Work starts from there.",
+          title: "First payment to start",
+          body: "When we lock the scope, you pay the first third and I reserve the start date. I start when that payment arrives.",
         },
         {
           icon: "33%",
           title: "Second payment at the midpoint",
-          body: "With a functional partial delivery — something real you can see and test — comes the second payment.",
+          body: "At the midpoint I deliver a part you can open and test. That is when the second third is paid.",
         },
         {
           icon: "34%",
           title: "Final payment on delivery",
-          body: "The last payment when the project is deployed, tested and working. Not before.",
+          body: "The last payment is due when the project is live and tested.",
         },
         {
           icon: "↔",
-          title: "The price is the price",
-          body: "What we agree at the start is what you pay. If you cancel, completed milestones are non-refundable — but you don't owe the ones you haven't reached.",
+          title: "The agreed price",
+          body: "You pay the figure from the start. If you cancel, payments already made stay paid. Milestones you have not reached are not owed.",
         },
       ],
     },
@@ -485,24 +487,24 @@ export const translations = {
       title: "Frequently asked questions",
       items: [
         {
-          q: "What kind of projects do you take?",
-          a: "Custom systems, automations, integrations and functional websites. If you have a concrete technical problem and need someone to build it, I can probably help. If I'm not sure, I'll tell you directly.",
+          q: "What projects do you take?",
+          a: "Custom systems, automations, integrations and websites. If a project falls outside that, I say so in the first reply.",
         },
         {
-          q: "Do I need to have everything figured out before contacting you?",
-          a: "You don't need everything defined. Just telling me the problem is enough for me to say whether I can help and how. What does help is having a clear goal — not necessarily knowing how to get there.",
+          q: "Do I need a defined project before I write?",
+          a: "No. The problem is enough for me to say whether I can do it and how. It helps to know the result you want.",
         },
         {
           q: "How long does a project take?",
-          a: "It depends on the complexity. Something simple can be done in days; a system with multiple integrations and business logic takes longer. I give you a realistic timeline when you tell me what you need — no fixed rates or deadlines.",
+          a: "A small project can be done in a few days. One with several integrations takes longer. The timeline is written in the proposal, once I know the scope.",
         },
         {
-          q: "Do you do maintenance after delivery?",
-          a: "If you need it, yes. I don't disappear after delivering — if something breaks or you want to add something later, we'll talk about it. I don't have predefined support rates: every case is different.",
+          q: "Is there maintenance after delivery?",
+          a: "If you need it, yes. A bug or a new piece is scoped on its own. I don't sell a support plan with a fixed price.",
         },
         {
           q: "How does payment work?",
-          a: "We use 3 milestones: 33% to kick off, 33% at the project midpoint with a functional partial delivery, and 34% on final delivery. For very small, well-scoped projects this can be adjusted, but this structure is the default.",
+          a: "Three payments: 33% to start, 33% when there is a part you can test, and 34% when it goes live. A very small, closed project can use a different split.",
         },
       ],
     },
@@ -510,11 +512,11 @@ export const translations = {
       label: "Contact",
       title: "Got a project?",
       subtitle:
-        "Tell me what you need. If I can help, I'll be glad to. If not, I'll tell you straight — no runaround.",
+        "Tell me what you need. If I can do it, I tell you how we proceed. If I can't, I say so in that reply.",
       whatsapp: "Hi%20Jonathan%2C%20I%27m%20interested%20in%20discussing%20a%20project",
       emailSubject: "Freelance%20project",
-      github: "View GitHub ↗",
-      footer: "📍 Spain · Replies within 24h",
+      github: "View GitHub",
+      footer: "Spain. I reply within 24 hours.",
     },
     footer: {
       rights: "All rights reserved",

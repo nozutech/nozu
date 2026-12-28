@@ -14,17 +14,17 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "NozuTech · Jonathan Neto — Freelance Técnico",
+  title: "NozuTech · Jonathan Neto, freelance técnico",
   description:
-    "Webs, automatizaciones y chatbots para negocios. Dime qué necesitas y lo resolvemos — sin tecnicismos ni rodeos.",
+    "Webs, automatizaciones y sistemas para negocios. Me escribes qué necesitas y te digo si lo puedo hacer.",
   metadataBase: new URL("https://nozutech.dev"),
   alternates: {
     canonical: "https://nozutech.dev/",
   },
   openGraph: {
-    title: "NozuTech · Jonathan Neto — Freelance Técnico",
+    title: "NozuTech · Jonathan Neto, freelance técnico",
     description:
-      "Webs, automatizaciones y chatbots para negocios. Dime qué necesitas y lo resolvemos.",
+      "Webs, automatizaciones y sistemas para negocios. Me escribes qué necesitas y te digo si lo puedo hacer.",
     url: "https://nozutech.dev/",
     siteName: "NozuTech",
     locale: "es_ES",
@@ -34,15 +34,15 @@ export const metadata: Metadata = {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "NozuTech — Freelance Técnico · Jonathan Neto",
+        alt: "NozuTech, freelance técnico. Jonathan Neto",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "NozuTech · Jonathan Neto — Freelance Técnico",
+    title: "NozuTech · Jonathan Neto, freelance técnico",
     description:
-      "Webs, automatizaciones y chatbots para negocios. Dime qué necesitas y lo resolvemos.",
+      "Webs, automatizaciones y sistemas para negocios. Me escribes qué necesitas y te digo si lo puedo hacer.",
     images: ["/og-image.png"],
   },
 };
@@ -79,7 +79,7 @@ const jsonLd = {
       "@id": "https://nozutech.dev/#nozu",
       "name": "NozuTech",
       "url": "https://nozutech.dev/",
-      "description": "Webs, automatizaciones y chatbots para negocios. Dime qué necesitas y lo resolvemos.",
+      "description": "Webs, automatizaciones y sistemas para negocios. Me escribes qué necesitas y te digo si lo puedo hacer.",
       "founder": { "@id": "https://nozutech.dev/#jonathan" },
       "areaServed": "ES",
       "availableLanguage": "es",
@@ -92,8 +92,8 @@ const jsonLd = {
             "@type": "Offer",
             "itemOffered": {
               "@type": "Service",
-              "name": "Páginas Web",
-              "description": "Diseño y desarrollo de webs profesionales para negocios."
+              "name": "Páginas web",
+              "description": "Webs que recogen el formulario y lo pasan a los sistemas del negocio. El SEO técnico sale en el primer despliegue."
             }
           },
           {
@@ -101,15 +101,15 @@ const jsonLd = {
             "itemOffered": {
               "@type": "Service",
               "name": "Automatizaciones",
-              "description": "Automatización de procesos con n8n: emails, notificaciones, reservas y más."
+              "description": "Reservas, correos, avisos e informes conectados entre las herramientas que el negocio ya usa."
             }
           },
           {
             "@type": "Offer",
             "itemOffered": {
               "@type": "Service",
-              "name": "Chatbots e Integraciones",
-              "description": "Chatbots para WhatsApp y web. Integración entre herramientas y APIs."
+              "name": "Sistemas a medida",
+              "description": "Agenda, ficha de clientes, paneles internos y APIs escritos para ese negocio."
             }
           }
         ]
