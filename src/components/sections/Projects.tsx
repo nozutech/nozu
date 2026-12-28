@@ -13,10 +13,22 @@ type ProjectMeta = {
   video: string | null;
   image: string | null;
   live: boolean;
+  isDemo?: true;
+  brand?: true;
   fit?: "contain";
 };
 
 const projectsMeta: ProjectMeta[] = [
+  {
+    tags: ["Next.js", "TypeScript", "PostgreSQL", "Drizzle ORM", "Docker"],
+    github: null,
+    demo: "https://demo.nozutech.dev",
+    video: "/videos/agenda-demo.mp4",
+    image: "/images/project-agenda.webp",
+    live: true,
+    isDemo: true,
+    brand: true,
+  },
   {
     tags: ["Next.js", "TypeScript", "Tailwind", "Cloudflare Pages", "Workers", "SEO"],
     github: null,
@@ -41,6 +53,7 @@ const projectsMeta: ProjectMeta[] = [
     video: null,
     image: "/images/project-theusual.png",
     live: false,
+    brand: true,
     fit: "contain",
   },
   {
@@ -96,6 +109,44 @@ function Status({ label, live }: { label: string; live: boolean }) {
 
 function Tags({ tags }: { tags: string[] }) {
   return <p className="text-sm text-[#8f8881]">{tags.join(", ")}</p>;
+}
+
+// El logo delante del nombre, como en la cabecera: es un producto de NozuTech
+function BrandMark({ className }: { className: string }) {
+  return <img src="/nozutech-logo.svg" alt="" className={`inline-block ${className}`} />;
+}
+
+// Se descarga y se reproduce solo mientras se ve. Con «reducir movimiento», se pone en marcha a mano
+function ProjectVideo({ src, poster, title }: { src: string; poster: string | null; title: string }) {
+  const ref = useRef<HTMLVideoElement>(null);
+  const reduceMotion = useReducedMotion();
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    el.controls = !!reduceMotion;
+    if (reduceMotion) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) el.play().catch(() => {});
+      else el.pause();
+    });
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [reduceMotion]);
+
+  return (
+    <video
+      ref={ref}
+      src={src}
+      poster={poster ?? undefined}
+      preload="none"
+      muted
+      loop
+      playsInline
+      aria-label={title}
+      className="absolute inset-0 h-full w-full object-cover object-top"
+    />
+  );
 }
 
 function Links({ meta, code, liveDemo }: { meta: ProjectMeta; code: string; liveDemo: string }) {
@@ -221,6 +272,7 @@ export function Projects() {
                             isActive ? "text-white" : "text-[#d8d2ca] group-hover:text-white"
                           }`}
                         >
+                          {meta.brand && <BrandMark className="size-5 mr-[9px] align-[-3px]" />}
                           {project.title}
                         </span>
                         <span
@@ -247,15 +299,7 @@ export function Projects() {
                       <>
                         <div className="relative aspect-[16/10] mb-4 rounded-xl overflow-hidden border border-white/[0.07] bg-[#121212]">
                           {meta.video ? (
-                            <video
-                              src={meta.video}
-                              autoPlay
-                              muted
-                              loop
-                              playsInline
-                              aria-label={project.title}
-                              className="absolute inset-0 h-full w-full object-cover object-top"
-                            />
+                            <ProjectVideo src={meta.video} poster={meta.image} title={project.title} />
                           ) : (
                             meta.image && (
                               <img
@@ -274,7 +318,11 @@ export function Projects() {
                         <div className="mb-5">
                           <Tags tags={meta.tags} />
                         </div>
-                        <Links meta={meta} code={projects.code} liveDemo={projects.liveDemo} />
+                        <Links
+                          meta={meta}
+                          code={projects.code}
+                          liveDemo={meta.isDemo ? projects.tryDemo : projects.liveDemo}
+                        />
                       </>
                     )}
                   </div>
@@ -291,16 +339,7 @@ export function Projects() {
                 const isActive = i === active;
                 if (meta.video) {
                   return isActive ? (
-                    <video
-                      key={project.title}
-                      src={meta.video}
-                      autoPlay
-                      muted
-                      loop
-                      playsInline
-                      aria-label={project.title}
-                      className="absolute inset-0 h-full w-full object-cover object-top"
-                    />
+                    <ProjectVideo key={project.title} src={meta.video} poster={meta.image} title={project.title} />
                   ) : null;
                 }
                 if (!meta.image) return null;
@@ -329,13 +368,20 @@ export function Projects() {
                 <Status label={current.status} live={currentMeta.live} />
                 <span className="text-sm text-[#8f8881]">{current.kind}</span>
               </div>
-              <h3 className="text-[26px] font-bold tracking-[-0.02em] text-white mb-3">{current.title}</h3>
+              <h3 className="text-[26px] font-bold tracking-[-0.02em] text-white mb-3">
+                {currentMeta.brand && <BrandMark className="size-7 mr-[11px] align-[-4px]" />}
+                {current.title}
+              </h3>
               <p className="text-[15px] leading-relaxed text-[#a09890] mb-3 max-w-[62ch]">{current.description}</p>
               <p className="text-sm leading-relaxed text-[#8f8881] mb-5 max-w-[62ch]">{current.detail}</p>
               <div className="mb-6">
                 <Tags tags={currentMeta.tags} />
               </div>
-              <Links meta={currentMeta} code={projects.code} liveDemo={projects.liveDemo} />
+              <Links
+                meta={currentMeta}
+                code={projects.code}
+                liveDemo={currentMeta.isDemo ? projects.tryDemo : projects.liveDemo}
+              />
             </motion.div>
           </div>
         </div>

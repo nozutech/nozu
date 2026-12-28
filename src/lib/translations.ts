@@ -63,7 +63,18 @@ export const translations = {
       title: "Cosas que he construido",
       code: "Código",
       liveDemo: "Ver sitio",
+      tryDemo: "Probar la demo",
       items: [
+        {
+          title: "NozuTech Agenda",
+          subtitle: "Agenda, clientes y caja para negocios con cita",
+          kind: "Producto propio",
+          description:
+            "Un servicio puede tener un rato de espera, y aquí ese rato se puede reservar. En el vídeo, la cita de las 11:30 pasa a las 10:00 porque cabe en la espera de otra. Donde no cabe, sale en rojo. La demo se abre sin cuenta.",
+          status: "Demo pública",
+          detail:
+            "También lleva fichas de clientes, caja, facturas y stock. El negocio de la demo es inventado y lo que escribes se borra cada pocas horas.",
+        },
         {
           title: "Absoluto Reformas",
           subtitle: "Imagen nueva y web corporativa",
@@ -87,7 +98,7 @@ export const translations = {
         {
           title: "The Usual",
           subtitle: "Tarjetas de sellos digitales en tu servidor",
-          kind: "Sistema",
+          kind: "Producto propio",
           description:
             "El cliente se da de alta con un QR, el personal escanea su tarjeta y el sello aparece en su móvil al momento. No hay app que instalar. No hay cuota mensual. Los datos de los clientes se quedan en tu servidor.",
           status: "Código abierto",
@@ -307,7 +318,18 @@ export const translations = {
       title: "Things I've built",
       code: "Code",
       liveDemo: "View site",
+      tryDemo: "Try the demo",
       items: [
+        {
+          title: "NozuTech Agenda",
+          subtitle: "Scheduling, clients and till for appointment businesses",
+          kind: "Own product",
+          description:
+            "A service can include waiting time, and here that time can be booked. In the video, the 11:30 appointment moves to 10:00 because it fits inside someone else's wait. Where it doesn't fit, it turns red. The demo opens without an account.",
+          status: "Public demo",
+          detail:
+            "It also handles client records, the till, invoices and stock. The business in the demo is made up, and whatever you type is deleted every few hours. The app is in Spanish.",
+        },
         {
           title: "Absoluto Reformas",
           subtitle: "New identity and corporate website",
@@ -331,7 +353,7 @@ export const translations = {
         {
           title: "The Usual",
           subtitle: "Digital stamp cards on your own server",
-          kind: "System",
+          kind: "Own product",
           description:
             "Customers sign up with a QR code, staff scan their card and the stamp appears on the customer's phone at once. There is no app to install. There is no monthly fee. Customer data stays on your server.",
           status: "Open source",
