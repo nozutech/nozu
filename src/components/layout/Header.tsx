@@ -4,6 +4,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion } from "framer-motion";
+import { WRAP } from "@/components/ui/base";
 import { useLang } from "@/contexts/LanguageContext";
 
 type NavItemProps = { href: string; className: string; active?: boolean; onClick?: () => void; children: ReactNode };
@@ -67,7 +68,7 @@ export function Header() {
         borderBottom: scrolled ? "1px solid rgba(255,255,255,0.06)" : "none",
       }}
     >
-      <div className="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
+      <div className={`${WRAP} h-16 flex items-center justify-between`}>
         <NavItem
           href="#"
           className="flex items-center gap-2.5 font-bold text-lg tracking-tight text-white hover:text-[#f97316] transition-colors"
@@ -92,13 +93,13 @@ export function Header() {
 
         <div className="hidden md:flex items-center gap-3">
           {/* Language toggle */}
-          <div className="flex items-center rounded-lg border border-white/[0.08] overflow-hidden text-xs font-mono">
+          <div className="flex items-center rounded-lg border border-white/[0.08] overflow-hidden text-[13px] font-medium">
             <button
               onClick={() => setLang("es")}
               className={`px-2.5 py-1.5 transition-colors ${
                 lang === "es"
-                  ? "bg-[#f97316] text-white"
-                  : "text-[#6b6560] hover:text-white"
+                  ? "bg-white/10 text-white"
+                  : "text-[#8f8881] hover:text-white"
               }`}
             >
               ES
@@ -107,8 +108,8 @@ export function Header() {
               onClick={() => setLang("en")}
               className={`px-2.5 py-1.5 transition-colors ${
                 lang === "en"
-                  ? "bg-[#f97316] text-white"
-                  : "text-[#6b6560] hover:text-white"
+                  ? "bg-white/10 text-white"
+                  : "text-[#8f8881] hover:text-white"
               }`}
             >
               EN
@@ -117,9 +118,8 @@ export function Header() {
 
           <NavItem
             href="#contacto"
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium
-              bg-[#f97316] text-white hover:bg-[#ea6c0a] transition-all duration-200
-              shadow-[0_4px_14px_rgba(249,115,22,0.3)]"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold
+              bg-[#f97316] text-[#0d0d0d] hover:bg-[#fb8a35] transition-colors"
           >
             {t.nav.cta}
           </NavItem>
@@ -127,11 +127,11 @@ export function Header() {
 
         {/* Mobile: lang toggle + hamburger */}
         <div className="md:hidden flex items-center gap-3">
-          <div className="flex items-center rounded-lg border border-white/[0.08] overflow-hidden text-xs font-mono">
+          <div className="flex items-center rounded-lg border border-white/[0.08] overflow-hidden text-[13px] font-medium">
             <button
               onClick={() => setLang("es")}
               className={`px-2 py-1 transition-colors ${
-                lang === "es" ? "bg-[#f97316] text-white" : "text-[#6b6560]"
+                lang === "es" ? "bg-white/10 text-white" : "text-[#8f8881]"
               }`}
             >
               ES
@@ -139,7 +139,7 @@ export function Header() {
             <button
               onClick={() => setLang("en")}
               className={`px-2 py-1 transition-colors ${
-                lang === "en" ? "bg-[#f97316] text-white" : "text-[#6b6560]"
+                lang === "en" ? "bg-white/10 text-white" : "text-[#8f8881]"
               }`}
             >
               EN
@@ -192,8 +192,8 @@ export function Header() {
           <NavItem
             href="#contacto"
             onClick={() => setMenuOpen(false)}
-            className="inline-flex justify-center items-center px-4 py-2.5 rounded-lg text-sm font-medium
-              bg-[#f97316] text-white hover:bg-[#ea6c0a] transition-colors mt-1"
+            className="inline-flex justify-center items-center px-4 py-2.5 rounded-lg text-sm font-semibold
+              bg-[#f97316] text-[#0d0d0d] hover:bg-[#fb8a35] transition-colors mt-1"
           >
             {t.nav.cta}
           </NavItem>

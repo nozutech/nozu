@@ -1,7 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { SectionLabel, SecNum } from "@/components/ui/section-label";
+import { H2, LINK, WRAP } from "@/components/ui/base";
 import { useLang } from "@/contexts/LanguageContext";
 
 export function About() {
@@ -9,69 +8,27 @@ export function About() {
   const { about } = t;
 
   return (
-    <section
-      id="sobre-mi"
-      className="py-24 px-6 border-y border-white/[0.05] relative overflow-hidden"
-      style={{ background: "linear-gradient(180deg, #0d0d0d 0%, #111008 50%, #0d0d0d 100%)" }}
-    >
-      <div className="max-w-5xl mx-auto grid md:grid-cols-2 gap-16 items-start relative">
-        <SecNum num="05" />
-
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-        >
-          <SectionLabel>{about.label}</SectionLabel>
-          <h2 className="text-3xl md:text-4xl font-bold text-white mb-6">{about.title}</h2>
-          <div className="space-y-4 text-[#a09890] text-sm leading-relaxed">
-            {about.paragraphs.map((p, i) => <p key={i}>{p}</p>)}
+    <section id="sobre-mi" className="py-24 md:py-32 border-t border-white/10">
+      <div className={`${WRAP} grid md:grid-cols-12 gap-12 md:gap-8`}>
+        <div className="md:col-span-7">
+          <H2 className="mb-8">{about.title}</H2>
+          <div className="space-y-4 text-[#b8b0a7] text-[17px] leading-relaxed max-w-[54ch]">
+            {about.paragraphs.map((p, i) => (
+              <p key={i}>{p}</p>
+            ))}
           </div>
-          <div className="flex items-center gap-4 mt-8">
-            <span className="text-[#6b6560] text-sm">{about.location}</span>
-            <a
-              href="https://github.com/nozutech"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-[#6b6560] hover:text-[#f97316] text-sm transition-colors"
-            >
-              GitHub
-            </a>
-          </div>
-        </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5, delay: 0.1 }}
-        >
-          <div className="rounded-2xl border border-white/[0.07] overflow-hidden">
-            <div className="px-5 py-3 border-b border-white/[0.06] bg-[#161616]/60">
-              <div className="flex gap-1.5">
-                <div className="w-2.5 h-2.5 rounded-full bg-[#ff5f57]" />
-                <div className="w-2.5 h-2.5 rounded-full bg-[#ffbd2e]" />
-                <div className="w-2.5 h-2.5 rounded-full bg-[#28ca41]" />
-              </div>
+          <a href="https://github.com/nozutech" target="_blank" rel="noopener noreferrer" className={`${LINK} mt-6`}>
+            GitHub
+          </a>
+        </div>
+        <dl className="md:col-span-5 md:pt-2 self-start">
+          {about.stack.map(({ label, value }) => (
+            <div key={label} className="py-3.5 border-b border-white/10 first:border-t">
+              <dt className="text-[#8f8881] text-sm mb-0.5">{label}</dt>
+              <dd className="text-[#e8e3dc] text-[15px]">{value.split(" · ").join(", ")}</dd>
             </div>
-            <div className="p-5 bg-[#0f0f0f] font-mono text-sm space-y-3">
-              {about.stack.map(({ label, value }, i) => (
-                <motion.div
-                  key={label}
-                  initial={{ opacity: 0, x: 10 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.3, delay: 0.2 + i * 0.07 }}
-                  className="flex gap-4"
-                >
-                  <span className="text-[#6b6560] shrink-0 w-28">{label}</span>
-                  <span className="text-[#e8e3dc]">{value}</span>
-                </motion.div>
-              ))}
-            </div>
-          </div>
-        </motion.div>
+          ))}
+        </dl>
       </div>
     </section>
   );

@@ -11,21 +11,13 @@ export const translations = {
       cta: "Hablemos",
     },
     hero: {
-      badge: "Disponible para proyectos",
       title: "Menos trabajo a mano en tu negocio",
       subtitle:
         "Automatizo reservas, pedidos y avisos, y los conecto con la web y las herramientas que ya usas.",
       cta: "Cuéntame tu proyecto",
       ctaSecondary: "Ver proyectos",
-      chat: [
-        { role: "client", text: "Los pedidos me llegan por correo y los paso al stock a mano." },
-        { role: "jonathan", text: "Puedo conectar la tienda con el stock y mandar el correo solo cuando el pedido cambia." },
-        { role: "client", text: "¿Y si se cancela?" },
-        { role: "jonathan", text: "El stock se repone y el cliente recibe el correo. Lo probamos con un pedido de prueba." },
-      ],
     },
     services: {
-      label: "Servicios",
       title: "Lo que construyo",
       items: [
         {
@@ -52,15 +44,13 @@ export const translations = {
       ],
     },
     about: {
-      label: "Sobre mí",
       title: "Jonathan Neto",
       paragraphs: [
-        "Estoy terminando el grado superior de Desarrollo de Aplicaciones Multiplataforma y trabajo por mi cuenta.",
+        "Tengo el título de grado superior en Desarrollo de Aplicaciones Multiplataforma y trabajo por mi cuenta.",
         "Construyo automatizaciones, sistemas y webs. Lo entrego publicado, y hace la tarea que me contaste.",
         "Si el proyecto está claro, empiezo. Si no lo está, lo dejamos cerrado en la primera conversación.",
         "Si no puedo hacerlo, te lo digo antes de cobrar.",
       ],
-      location: "España",
       stack: [
         { label: "Lenguajes", value: "Python · JavaScript · TypeScript · SQL" },
         { label: "Web", value: "Next.js · Astro · React · FastAPI" },
@@ -70,11 +60,9 @@ export const translations = {
       ],
     },
     projects: {
-      label: "Proyectos",
       title: "Cosas que he construido",
       code: "Código",
       liveDemo: "Ver sitio",
-      count: "trabajos",
       items: [
         {
           title: "Absoluto Reformas",
@@ -170,7 +158,6 @@ export const translations = {
       ],
     },
     process: {
-      label: "Cómo trabajo",
       title: "Cómo es un proyecto",
       steps: [
         {
@@ -196,7 +183,6 @@ export const translations = {
       ],
     },
     payment: {
-      label: "Condiciones de pago",
       title: "Tres pagos",
       items: [
         {
@@ -222,7 +208,6 @@ export const translations = {
       ],
     },
     faq: {
-      label: "Preguntas",
       title: "Preguntas frecuentes",
       items: [
         {
@@ -248,13 +233,11 @@ export const translations = {
       ],
     },
     contact: {
-      label: "Contacto",
       title: "¿Tienes un proyecto?",
       subtitle:
         "Cuéntame qué necesitas. Si lo puedo hacer, te digo cómo seguimos. Si no puedo, te lo digo en esa respuesta.",
       whatsapp: "Hola%20Jonathan%2C%20me%20interesa%20hablar%20sobre%20un%20proyecto",
       emailSubject: "Proyecto%20freelance",
-      github: "Ver GitHub",
       footer: "España. Respondo en menos de 24 horas.",
     },
     footer: {
@@ -272,21 +255,13 @@ export const translations = {
       cta: "Let's talk",
     },
     hero: {
-      badge: "Available for projects",
       title: "Less manual work in your business",
       subtitle:
         "I automate bookings, orders and alerts, and I connect them to the site and the tools you already use.",
       cta: "Tell me about your project",
       ctaSecondary: "View projects",
-      chat: [
-        { role: "client", text: "Orders land in my inbox and I copy them into stock by hand." },
-        { role: "jonathan", text: "I can connect the store to stock and send the email only when the order changes." },
-        { role: "client", text: "What if it gets cancelled?" },
-        { role: "jonathan", text: "Stock goes back and the customer gets the email. We check it with a test order." },
-      ],
     },
     services: {
-      label: "Services",
       title: "What I build",
       items: [
         {
@@ -313,15 +288,13 @@ export const translations = {
       ],
     },
     about: {
-      label: "About",
       title: "Jonathan Neto",
       paragraphs: [
-        "I'm finishing a higher degree in multiplatform application development, and I work on my own.",
+        "I have a higher degree in multiplatform application development, and I work on my own.",
         "I build automations, systems and websites. I deliver it live, and it does the task you described.",
         "If the project is clear, I start. If it isn't, we settle it in the first conversation.",
         "If I can't do it, I say so before I charge.",
       ],
-      location: "Spain",
       stack: [
         { label: "Languages", value: "Python · JavaScript · TypeScript · SQL" },
         { label: "Web", value: "Next.js · Astro · React · FastAPI" },
@@ -331,11 +304,9 @@ export const translations = {
       ],
     },
     projects: {
-      label: "Projects",
       title: "Things I've built",
       code: "Code",
       liveDemo: "View site",
-      count: "projects",
       items: [
         {
           title: "Absoluto Reformas",
@@ -431,7 +402,6 @@ export const translations = {
       ],
     },
     process: {
-      label: "How I work",
       title: "How a project goes",
       steps: [
         {
@@ -457,7 +427,6 @@ export const translations = {
       ],
     },
     payment: {
-      label: "Payment terms",
       title: "Three payments",
       items: [
         {
@@ -483,7 +452,6 @@ export const translations = {
       ],
     },
     faq: {
-      label: "FAQ",
       title: "Frequently asked questions",
       items: [
         {
@@ -509,13 +477,11 @@ export const translations = {
       ],
     },
     contact: {
-      label: "Contact",
       title: "Got a project?",
       subtitle:
         "Tell me what you need. If I can do it, I tell you how we proceed. If I can't, I say so in that reply.",
       whatsapp: "Hi%20Jonathan%2C%20I%27m%20interested%20in%20discussing%20a%20project",
       emailSubject: "Freelance%20project",
-      github: "View GitHub",
       footer: "Spain. I reply within 24 hours.",
     },
     footer: {

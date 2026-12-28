@@ -3,7 +3,7 @@
 import { motion, useReducedMotion } from "framer-motion";
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { ArrowUpRight } from "lucide-react";
-import { SectionLabel, SecNum } from "@/components/ui/section-label";
+import { H2, WRAP } from "@/components/ui/base";
 import { useLang } from "@/contexts/LanguageContext";
 
 type ProjectMeta = {
@@ -78,8 +78,6 @@ const projectsMeta: ProjectMeta[] = [
   },
 ];
 
-const num = (i: number) => String(i + 1).padStart(2, "0");
-
 // Las capturas muy anchas se ven enteras; el resto llena el marco
 const imageFit = (meta: ProjectMeta) =>
   meta.fit === "contain" ? "object-contain p-3" : "object-cover object-top";
@@ -89,7 +87,7 @@ const FOCUS_RING =
 
 function Status({ label, live }: { label: string; live: boolean }) {
   return (
-    <span className={`inline-flex items-center gap-2 font-mono text-xs ${live ? "text-[#f3a46b]" : "text-[#a09890]"}`}>
+    <span className={`inline-flex items-center gap-2 text-sm ${live ? "text-[#f3a46b]" : "text-[#a09890]"}`}>
       <span aria-hidden className={`size-[7px] rounded-full ${live ? "bg-[#f97316]" : "bg-[#5a5550]"}`} />
       {label}
     </span>
@@ -97,18 +95,7 @@ function Status({ label, live }: { label: string; live: boolean }) {
 }
 
 function Tags({ tags }: { tags: string[] }) {
-  return (
-    <ul className="flex flex-wrap gap-1.5">
-      {tags.map((tag) => (
-        <li
-          key={tag}
-          className="px-2 py-0.5 rounded-md text-[11px] font-mono text-[#958e87] bg-white/[0.025] border border-white/[0.07]"
-        >
-          {tag}
-        </li>
-      ))}
-    </ul>
-  );
+  return <p className="text-sm text-[#8f8881]">{tags.join(", ")}</p>;
 }
 
 function Links({ meta, code, liveDemo }: { meta: ProjectMeta; code: string; liveDemo: string }) {
@@ -201,50 +188,17 @@ export function Projects() {
   const currentMeta = projectsMeta[active];
 
   return (
-    <section id="proyectos" className="py-24 relative overflow-hidden">
-      <div
-        aria-hidden
-        className="absolute top-0 left-0 w-[500px] h-[500px] pointer-events-none"
-        style={{ background: "radial-gradient(circle at 20% 30%, rgba(249,115,22,0.06) 0%, transparent 60%)" }}
-      />
+    <section id="proyectos" className="py-24 md:py-32">
+      <div className={WRAP}>
+        <H2 className="mb-12">{projects.title}</H2>
 
-      <div className="max-w-5xl mx-auto px-6 relative">
-        <SecNum num="02" />
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-          className="mb-10 lg:mb-12 flex items-end justify-between gap-6"
-        >
-          <div>
-            <SectionLabel>{projects.label}</SectionLabel>
-            <h2 className="text-3xl md:text-4xl font-bold text-white">{projects.title}</h2>
-          </div>
-          <p className="hidden md:block shrink-0 font-mono text-xs text-[#857e77] pb-1.5 tabular-nums">
-            {num(total - 1)} {projects.count}
-          </p>
-        </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-80px" }}
-          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-          className="lg:grid lg:grid-cols-12 lg:gap-12 lg:items-start"
-        >
+        <div className="lg:grid lg:grid-cols-12 lg:gap-12 lg:items-start">
           <ol className="lg:col-span-5 border-t border-white/[0.07]" onKeyDown={onListKey}>
             {projects.items.map((project, i) => {
               const meta = projectsMeta[i];
               const isActive = i === active;
               return (
                 <li key={project.title} className="relative border-b border-white/[0.07]">
-                  <span
-                    aria-hidden
-                    className={`absolute -left-3 lg:-left-4 top-4 h-11 w-0.5 bg-[#f97316] origin-top transition-transform duration-300 ease-out ${
-                      isActive ? "scale-y-100" : "scale-y-0"
-                    }`}
-                  />
                   <button
                     ref={(el) => {
                       rowRefs.current[i] = el;
@@ -258,26 +212,19 @@ export function Projects() {
                     }}
                     onMouseEnter={() => hoverIn(i)}
                     onMouseLeave={clearHover}
-                    className={`group grid w-full grid-cols-[2.25rem_minmax(0,1fr)] gap-x-3 py-4 pr-1 text-left cursor-pointer ${FOCUS_RING}`}
+                    className={`group block w-full py-4 text-left cursor-pointer ${FOCUS_RING}`}
                   >
-                    <span
-                      className={`font-mono text-xs tabular-nums pt-1 transition-colors ${
-                        isActive ? "text-[#f97316]" : "text-[#857e77]"
-                      }`}
-                    >
-                      {num(i)}
-                    </span>
                     <span className="min-w-0">
                       <span className="flex items-baseline justify-between gap-3">
                         <span
-                          className={`text-[17px] font-semibold tracking-[-0.01em] transition-colors ${
+                          className={`text-[19px] font-semibold tracking-[-0.01em] transition-colors ${
                             isActive ? "text-white" : "text-[#d8d2ca] group-hover:text-white"
                           }`}
                         >
                           {project.title}
                         </span>
                         <span
-                          className={`hidden lg:inline shrink-0 font-mono text-[11px] transition-colors ${
+                          className={`hidden lg:inline shrink-0 text-[13px] transition-colors ${
                             isActive ? "text-[#f97316]" : "text-[#857e77]"
                           }`}
                         >
@@ -295,7 +242,7 @@ export function Projects() {
                   </button>
 
                   {/* Móvil y tablet: el proyecto se abre debajo de su fila */}
-                  <div id={`proyecto-${i}`} hidden={!isActive} className="lg:hidden pb-7 pl-[3rem]">
+                  <div id={`proyecto-${i}`} hidden={!isActive} className="lg:hidden pb-7">
                     {isActive && (
                       <>
                         <div className="relative aspect-[16/10] mb-4 rounded-xl overflow-hidden border border-white/[0.07] bg-[#121212]">
@@ -380,9 +327,7 @@ export function Projects() {
             >
               <div className="flex items-center gap-4 mt-6 mb-3">
                 <Status label={current.status} live={currentMeta.live} />
-                <span className="font-mono text-xs text-[#857e77] tabular-nums">
-                  {num(active)} / {num(total - 1)} · {current.kind}
-                </span>
+                <span className="text-sm text-[#8f8881]">{current.kind}</span>
               </div>
               <h3 className="text-[26px] font-bold tracking-[-0.02em] text-white mb-3">{current.title}</h3>
               <p className="text-[15px] leading-relaxed text-[#a09890] mb-3 max-w-[62ch]">{current.description}</p>
@@ -393,7 +338,7 @@ export function Projects() {
               <Links meta={currentMeta} code={projects.code} liveDemo={projects.liveDemo} />
             </motion.div>
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

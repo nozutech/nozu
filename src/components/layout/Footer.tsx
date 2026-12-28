@@ -1,14 +1,17 @@
 "use client";
 
+import { WRAP } from "@/components/ui/base";
 import { useLang } from "@/contexts/LanguageContext";
 
 export function Footer() {
   const { t } = useLang();
   return (
-    <footer className="border-t border-white/[0.05] py-8 px-6">
-      <div className="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
-        <span className="text-[#6b6560] text-xs font-mono">NozuTech · Jonathan Neto</span>
-        <span className="text-[#6b6560] text-xs">© {new Date().getFullYear()} · {t.footer.rights}</span>
+    <footer className="py-8 border-t border-white/10">
+      <div className={`${WRAP} flex flex-col sm:flex-row justify-between gap-2 text-sm text-[#8f8881]`}>
+        <span>NozuTech, Jonathan Neto</span>
+        <span>
+          © {new Date().getFullYear()} {t.footer.rights}
+        </span>
       </div>
     </footer>
   );

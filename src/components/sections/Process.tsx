@@ -1,93 +1,76 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { SectionLabel, SecNum } from "@/components/ui/section-label";
+import { H2, WRAP } from "@/components/ui/base";
 import { useLang } from "@/contexts/LanguageContext";
+
+// Cada color es un pago. La altura es lo que llevas pagado en ese momento
+const PAY = ["#e8e3dc", "#fbbd23", "#f97316"];
+const SHARE = [33, 33, 34];
+
+function Stairs({ labels }: { labels: string[] }) {
+  return (
+    <div className="grid grid-cols-3 h-[210px] md:h-[300px]" aria-hidden>
+      {PAY.map((_, col) => (
+        <div key={col} className="flex flex-col justify-end">
+          {[2, 1, 0]
+            .filter((i) => i <= col)
+            .map((i) => (
+              <div key={i} style={{ background: PAY[i], height: `${SHARE[i]}%` }} className="px-3 md:px-5 pt-2 md:pt-3 text-[#0d0d0d]">
+                {i === col && (
+                  <span className="text-2xl md:text-[2.5rem] font-semibold tracking-[-0.03em] leading-none tabular-nums">{labels[i]}</span>
+                )}
+              </div>
+            ))}
+        </div>
+      ))}
+    </div>
+  );
+}
 
 export function Process() {
   const { t } = useLang();
-  const { process } = t;
+  const { process, payment } = t;
+  const payments = payment.items.slice(0, 3);
+  const agreed = payment.items[3];
 
   return (
-    <section className="py-24 px-6 relative overflow-hidden">
-      <div className="max-w-5xl mx-auto relative">
-        <SecNum num="03" />
+    <section className="py-24 md:py-32">
+      <div className={WRAP}>
+        <H2 className="mb-12 md:mb-16">{process.title}</H2>
 
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-          className="mb-16"
-        >
-          <SectionLabel>{process.label}</SectionLabel>
-          <h2 className="text-3xl md:text-4xl font-bold text-white">{process.title}</h2>
-        </motion.div>
-
-        {/* Desktop: horizontal timeline */}
-        <div className="hidden md:flex gap-0 relative">
-          <div
-            aria-hidden
-            className="absolute pointer-events-none"
-            style={{
-              top: "18px",
-              left: 0,
-              right: 0,
-              height: "1px",
-              background: "linear-gradient(to right, transparent, rgba(249,115,22,0.35) 15%, rgba(249,115,22,0.35) 70%, transparent)",
-            }}
-          />
+        <ol className="grid gap-y-9 md:grid-cols-[1fr_1fr_2fr_1fr]">
           {process.steps.map((step, i) => (
-            <motion.div
-              key={step.num}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: i * 0.1 }}
-              className="flex-1 flex flex-col items-center text-center px-4"
-            >
-              <div
-                className="w-9 h-9 rounded-full flex items-center justify-center mb-5 relative z-10 shrink-0"
-                style={{
-                  border: "1.5px solid rgba(249,115,22,0.35)",
-                  background: "#0d0d0d",
-                  boxShadow: "0 0 0 4px #0d0d0d",
-                }}
-              >
-                <span className="text-[#f97316] text-xs font-mono font-bold">{step.num}</span>
-              </div>
-              <h3 className="text-white font-semibold text-sm mb-2 leading-snug">{step.title}</h3>
-              <p className="text-[#a09890] text-xs leading-relaxed">{step.body}</p>
-            </motion.div>
+            <li key={step.num} className="border-t border-white/15 pt-5 md:pr-7">
+              <h3 className="text-white font-semibold text-lg leading-snug mb-2 text-balance">
+                {i + 1}. {step.title}
+              </h3>
+              <p className="text-[#a09890] text-[15px] leading-relaxed max-w-[40ch]">{step.body}</p>
+            </li>
           ))}
-        </div>
+        </ol>
 
-        {/* Mobile: vertical */}
-        <div className="md:hidden relative">
-          <div className="absolute left-[17px] top-2 bottom-2 w-px bg-gradient-to-b from-[#f97316]/40 via-[#f97316]/20 to-transparent" />
-          <div className="space-y-8">
-            {process.steps.map((step, i) => (
-              <motion.div
-                key={step.num}
-                initial={{ opacity: 0, x: -16 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: i * 0.1 }}
-                className="flex gap-6 pl-10 relative"
-              >
-                <div
-                  className="absolute left-0 top-0 w-[34px] h-[34px] rounded-full flex items-center justify-center shrink-0"
-                  style={{ border: "1.5px solid rgba(249,115,22,0.35)", background: "#0d0d0d" }}
-                >
-                  <span className="text-[#f97316] text-[10px] font-mono font-bold">{step.num}</span>
-                </div>
-                <div className="flex-1 border border-white/[0.06] rounded-xl p-4 bg-[#161616]/60 hover:border-[#f97316]/15 transition-colors duration-300">
-                  <h3 className="text-white font-semibold text-sm mb-1">{step.title}</h3>
-                  <p className="text-[#a09890] text-xs leading-relaxed">{step.body}</p>
-                </div>
-              </motion.div>
-            ))}
+        {/* Mismas columnas que los pasos: la escalera queda debajo del 3 y el 4 */}
+        <div className="mt-16 md:mt-14 grid gap-y-10 md:gap-y-6 md:grid-cols-[2fr_3fr] md:items-end">
+          <div className="md:pr-10">
+            <h3 className="text-white text-[1.75rem] font-semibold tracking-[-0.02em] mb-3">{payment.title}</h3>
+            <p className="text-[#a09890] text-[15px] leading-relaxed max-w-[38ch]">{agreed.body}</p>
           </div>
+          <Stairs labels={payments.map((item) => item.icon)} />
+          <div className="hidden md:block" />
+          <ol className="grid gap-7 md:grid-cols-3 md:gap-0 -mt-3 md:mt-0">
+            {payments.map((item, i) => (
+              <li key={item.title} className="md:pr-6 flex md:block gap-3">
+                <span aria-hidden className="md:hidden mt-1.5 size-3 shrink-0" style={{ background: PAY[i] }} />
+                <div>
+                  <h4 className="text-white font-semibold text-[15px] mb-1.5">
+                    <span className="sr-only">{item.icon}. </span>
+                    {item.title}
+                  </h4>
+                  <p className="text-[#a09890] text-sm leading-relaxed">{item.body}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
         </div>
       </div>
     </section>
