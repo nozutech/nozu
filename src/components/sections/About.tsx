@@ -29,14 +29,14 @@ export function About() {
             {about.paragraphs.map((p, i) => <p key={i}>{p}</p>)}
           </div>
           <div className="flex items-center gap-4 mt-8">
-            <span className="text-[#6b6560] text-sm">📍 {about.location}</span>
+            <span className="text-[#6b6560] text-sm">{about.location}</span>
             <a
               href="https://github.com/nozutech"
               target="_blank"
               rel="noopener noreferrer"
               className="text-[#6b6560] hover:text-[#f97316] text-sm transition-colors"
             >
-              GitHub ↗
+              GitHub
             </a>
           </div>
         </motion.div>
