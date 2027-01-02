@@ -84,4 +84,4 @@ public/                   # estáticos (imágenes, iconos, CNAME)
 
 ---
 
-*© 2026 Jonathan Neto · NozuTech*
+*© 2027 Jonathan Neto · NozuTech*
